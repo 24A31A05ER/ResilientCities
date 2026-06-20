@@ -1,0 +1,5 @@
+streamlit
+plotly
+fpdf2
+ibm-watsonx-ai
+Pillow

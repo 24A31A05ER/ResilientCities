@@ -1,0 +1,173 @@
+SEISMIC ENGINEERING KNOWLEDGE BASE FOR RESILIENTCITIES AI
+==========================================================
+VERSION: 1.0 | STANDARD: IS 1893, ASCE 7-22, Eurocode 8, UN SDG 11.5
+==========================================================
+
+--- SECTION 1: SEISMIC ZONES & RISK LEVELS ---
+Zone I   (Very Low Risk):  Peak Ground Acceleration < 0.08g. Examples: parts of South India.
+Zone II  (Low Risk):       PGA 0.08g–0.16g. Examples: most of South India, parts of Maharashtra.
+Zone III (Moderate Risk):  PGA 0.16g–0.24g. Examples: Mumbai, Kolkata, parts of UP.
+Zone IV  (High Risk):      PGA 0.24g–0.36g. Examples: Delhi, Jammu, parts of Bihar.
+Zone V   (Very High Risk): PGA > 0.36g. Examples: entire Northeast India, J&K, Himachal Pradesh, Uttarakhand, Andaman Islands.
+San Francisco USA: Zone V equivalent. Major fault lines: San Andreas, Hayward.
+Tokyo Japan: Zone V equivalent. Subduction zone — megathrust earthquake risk.
+Istanbul Turkey: Zone IV–V. North Anatolian Fault. History of devastating urban earthquakes.
+Mexico City: Zone IV. Soft lake-bed soils amplify ground motion up to 5x.
+
+--- SECTION 2: STRUCTURAL MATERIALS ---
+REINFORCED CONCRETE (RC):
+  - Most common material for earthquake-resistant construction.
+  - Steel rebar gives ductility; concrete provides compression strength.
+  - Requirement: minimum M25 grade concrete in Zone IV/V.
+  - Risk: poorly designed RC without ductile detailing can fail in shear.
+  - SDG 11.5 Rating: SAFE if properly detailed.
+
+STEEL FRAME:
+  - Excellent seismic performance due to high ductility and strength-to-weight ratio.
+  - Preferred for high-rise buildings over 20 stories in high-seismic zones.
+  - Connection detailing (bolted vs welded) is critical for performance.
+  - SDG 11.5 Rating: HIGHLY SAFE.
+
+UNREINFORCED MASONRY / BRICK (URM):
+  - Most dangerous material in earthquake zones.
+  - No tensile strength — walls crack and collapse out-of-plane.
+  - Responsible for 60–80% of deaths in historical earthquakes (Turkey 1999, Nepal 2015, Pakistan 2005).
+  - IS 1893 STRICTLY PROHIBITS unreinforced masonry in Zone IV and Zone V.
+  - ONLY acceptable if: Base Isolators installed AND building ≤ 2 stories.
+  - Retrofit option: FRP (Fiber-Reinforced Polymer) wrapping + base isolation.
+  - SDG 11.5 Rating: DANGEROUS — REJECT unless isolated.
+
+WOOD / TIMBER:
+  - Naturally flexible and lightweight — good seismic performance in low-rise.
+  - Common in Japan (traditional) and USA Pacific Northwest.
+  - Maximum recommended height: 6 stories with proper connections.
+  - Risk: fire following earthquake is a major concern.
+  - SDG 11.5 Rating: ACCEPTABLE for low-rise buildings.
+
+--- SECTION 3: FOUNDATION SYSTEMS ---
+BASE ISOLATORS (Rubber/Lead Bearings):
+  - The gold standard of seismic protection.
+  - Separates building from ground motion using flexible rubber or lead-rubber bearings.
+  - Reduces floor acceleration by 40–70% during major earthquakes.
+  - Allows otherwise non-compliant materials (like masonry) to meet safety standards.
+  - Used in: Los Angeles City Hall, Tokyo National Museum, Christchurch Hospital (NZ).
+  - Cost: High — typically adds 5–10% to construction cost.
+  - SDG 11.5 Impact: EXCELLENT — directly reduces life loss risk.
+
+DEEP PILES / CAISSONS:
+  - Steel or concrete piles driven 20–60m into bedrock.
+  - Required when surface soil is soft, loose, or liquefiable.
+  - Prevents differential settlement and overturning during ground shaking.
+  - Essential in coastal cities, river deltas, and areas with sandy soil.
+  - SDG 11.5 Impact: GOOD — prevents building collapse from soil failure.
+
+SHALLOW FOUNDATION / SLAB-ON-GRADE:
+  - Acceptable only for low-seismic zones (Zone I–II) and low-rise buildings.
+  - In Zone IV–V: high risk of differential settlement and overturning.
+  - Vulnerable to liquefaction — loose sandy soils become fluid during earthquakes.
+  - SDG 11.5 Impact: RISKY in high seismic zones — use deep piles instead.
+
+--- SECTION 4: BRACING SYSTEMS ---
+X-BRACED STEEL FRAMES:
+  - Diagonal steel members form an X pattern between floors.
+  - Extremely effective at resisting lateral forces from earthquakes and wind.
+  - Both tension and compression members carry loads.
+  - Best for: steel frame buildings in any seismic zone.
+  - SDG 11.5 Impact: EXCELLENT — prevents story drift and collapse.
+
+SHEAR WALLS:
+  - Reinforced concrete or masonry walls designed to carry lateral loads.
+  - Most cost-effective solution for RC buildings under 20 stories.
+  - Must be symmetrically placed to avoid building twisting (torsion).
+  - Minimum thickness: 150mm for Zone III; 200mm for Zone IV/V.
+  - SDG 11.5 Impact: EXCELLENT — proven in high-seismic regions globally.
+
+NO BRACING — MOMENT FRAME ONLY:
+  - Building relies entirely on beam-column connections for lateral resistance.
+  - Acceptable ONLY if connections are specially detailed for ductility.
+  - Requires larger beam/column sections — expensive for tall buildings.
+  - Without special detailing: HIGH RISK of soft-story failure.
+  - SDG 11.5 Impact: RISKY — not recommended for Zone IV/V without review.
+
+SOFT-STORY CONFIGURATION (Open Ground Floor):
+  - Ground floor is open (parking, shops) while upper floors have walls.
+  - The weak ground floor acts as a hinge during earthquakes.
+  - Responsible for collapse in: 1994 Northridge (USA), 2001 Bhuj (India), 2016 Ecuador.
+  - IS 1893 Clause 7.10: Soft-story buildings MUST have special design measures.
+  - STRICTLY REJECTED without additional retrofits.
+  - SDG 11.5 Impact: EXTREMELY DANGEROUS — pancake collapse risk.
+
+--- SECTION 5: VIBRATION CONTROL SYSTEMS ---
+TUNED MASS DAMPERS (TMD — Passive/Active):
+  - A heavy mass (steel/concrete) connected to the building by springs and dampers.
+  - Moves out of phase with building vibration to cancel sway.
+  - Famous examples: Taipei 101 (660-ton steel ball), Shanghai World Financial Center.
+  - Reduces building sway by 30–50%.
+  - MANDATORY for buildings over 10 stories in Zone IV/V per ASCE 7-22.
+  - Cost: $1–5 million depending on building size.
+  - SDG 11.5 Impact: HIGH — critical for occupant safety in tall buildings.
+
+VISCOUS DAMPERS / SHOCK ABSORBERS:
+  - Fluid-filled cylinders that convert kinetic energy to heat during shaking.
+  - Installed diagonally between floors like structural bracing.
+  - Used in: retrofit of existing buildings and new construction.
+  - Effective for both earthquake and wind vibration control.
+  - SDG 11.5 Impact: GOOD — significant reduction in structural damage.
+
+NO DAMPERS:
+  - Acceptable ONLY for buildings under 5 stories in Zone I–III.
+  - For high-rises (>10 stories) in Zone IV/V: EXTREMELY DANGEROUS.
+  - During resonance (earthquake frequency matches building frequency), amplitude amplifies catastrophically.
+  - SDG 11.5 Impact: DANGEROUS for tall buildings in high seismic zones.
+
+--- SECTION 6: RETROFIT TECHNIQUES ---
+FRP WRAPPING (Fiber-Reinforced Polymer):
+  - Carbon or glass fiber sheets bonded to masonry/concrete with epoxy.
+  - Increases shear strength by 200–300%.
+  - Prevents brittle cracking and out-of-plane wall failure.
+  - Cost-effective for existing low-rise masonry buildings.
+
+STEEL JACKETING:
+  - Steel plates welded around existing RC columns.
+  - Increases ductility and shear capacity.
+  - Used extensively in Japan after 1995 Kobe earthquake.
+
+ADDING SHEAR WALLS TO EXISTING BUILDINGS:
+  - New RC walls cast adjacent to or replacing existing partitions.
+  - Most effective retrofit for soft-story RC buildings.
+  - Must be connected to existing structure with anchor bolts and epoxy.
+
+BASE ISOLATION RETROFIT:
+  - Existing building is temporarily lifted and isolators inserted at foundation level.
+  - Expensive but most effective — reduces acceleration by 40–70%.
+  - Used to retrofit: historic buildings, hospitals, government buildings.
+
+--- SECTION 7: UN SDG 11.5 TARGETS ---
+SDG 11.5 Goal: "By 2030, significantly reduce the number of deaths and people affected by
+disasters, including water-related disasters, with a focus on protecting the poor and vulnerable."
+
+Key SDG 11.5 Metrics for Buildings:
+  - Reduce disaster mortality: Safe structural design directly prevents deaths.
+  - Reduce economic losses: Buildings that don't collapse save $billions in reconstruction.
+  - Protect critical infrastructure: Hospitals, schools, and emergency services must remain functional after earthquakes.
+  - Inclusive resilience: Retrofitting affordable/low-income housing reduces vulnerability of poor communities.
+
+Historical Earthquake Disasters & SDG 11.5 Lessons:
+  - 2015 Nepal Earthquake (M7.8): 9,000 deaths — 90% in unreinforced masonry buildings.
+  - 2001 Gujarat/Bhuj Earthquake (M7.7): 20,000 deaths — soft-story RC buildings collapsed en masse.
+  - 1999 Turkey Kocaeli (M7.6): 17,000 deaths — illegal construction ignored seismic codes.
+  - 2011 Christchurch NZ (M6.3): 185 deaths — CBD buildings without modern seismic design failed.
+  - 2011 Tohoku Japan (M9.0): Minimal building collapse deaths — strict seismic codes enforced.
+
+Lesson: Countries that enforce seismic building codes reduce earthquake mortality by 90%+ (Japan vs Turkey comparison).
+
+--- SECTION 8: COMPLIANCE SCORES EXPLAINED ---
+90–100%: Fully compliant with IS 1893 / ASCE 7-22. Aligns with SDG 11.5. APPROVED.
+70–89%:  Minor concerns. Approved with monitoring recommendations.
+50–69%:  Significant risks. Conditional approval with mandatory retrofits.
+30–49%:  Major violations. REJECTED. Substantial redesign required.
+0–29%:   Critical failures. REJECTED. Unsafe to construct or occupy.
+
+==========================================================
+END OF KNOWLEDGE BASE
+==========================================================
