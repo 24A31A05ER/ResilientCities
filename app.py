@@ -2,6 +2,7 @@ import streamlit as st
 import time
 import json
 import base64
+import os
 from datetime import datetime
 from fpdf import FPDF
 import plotly.graph_objects as go
@@ -119,6 +120,9 @@ You are a strict Automated Building Permit Approver specializing in seismic engi
 Building Details:
 {building_details}
 
+Relevant Engineering Knowledge Base Context:
+{retrieved_knowledge}
+
 Rules:
 - REJECT if: Unreinforced Masonry AND no Base Isolators
 - REJECT if: >10 stories AND no Dampers
@@ -153,6 +157,41 @@ if "comparison_list" not in st.session_state:
 # ==========================================
 # 4. HELPER FUNCTIONS
 # ==========================================
+@st.cache_data
+def load_knowledge_base(path="rag_knowledge.txt"):
+    """Load and split the seismic engineering knowledge base into sections."""
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+    raw_sections = text.split("--- SECTION")
+    sections = ["SECTION" + sec.strip() for sec in raw_sections[1:]]
+    return sections
+
+
+def retrieve_relevant_knowledge(building_summary, material, location, top_k=2):
+    """Lightweight RAG: keyword-overlap retrieval over knowledge base sections."""
+    sections = load_knowledge_base()
+    if not sections:
+        return "No additional knowledge base context available."
+
+    query_terms = set((building_summary + " " + material + " " + location).lower().split())
+
+    scored = []
+    for sec in sections:
+        sec_terms = set(sec.lower().split())
+        overlap = len(query_terms & sec_terms)
+        scored.append((overlap, sec))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    top_sections = [sec for score, sec in scored[:top_k] if score > 0]
+
+    if not top_sections:
+        top_sections = [scored[0][1]]  # fallback if nothing overlapped
+
+    return "\n\n".join(top_sections)
+
+
 def run_compliance_check(material, stories, foundation, bracing, dampers):
     """Core rule engine — returns (approved, score, reasons, retrofits)"""
     is_approved = True
@@ -240,6 +279,23 @@ def make_radar(material, stories, foundation, bracing, dampers):
     return fig
 
 
+def sanitize_pdf_text(text):
+    """Replace common Unicode characters with ASCII equivalents so the
+    core Helvetica PDF font (Latin-1 only) doesn't choke on them."""
+    replacements = {
+        "—": "-", "–": "-", "‒": "-",
+        "’": "'", "‘": "'",
+        "“": '"', "”": '"',
+        "…": "...",
+        "•": "-",
+        "→": "->",
+    }
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+    # Final safety net: drop anything else outside Latin-1
+    return text.encode("latin-1", "ignore").decode("latin-1")
+
+
 def generate_pdf(location, is_approved, score, reasons, retrofits, building_summary):
     """Generate a downloadable PDF compliance certificate"""
     pdf = FPDF()
@@ -254,14 +310,14 @@ def generate_pdf(location, is_approved, score, reasons, retrofits, building_summ
         pdf.set_text_color(34, 139, 34)
     else:
         pdf.set_text_color(220, 20, 60)
-    pdf.cell(0, 12, title, ln=True, align="C")
+    pdf.cell(0, 12, sanitize_pdf_text(title), ln=True, align="C")
 
     pdf.set_text_color(50, 50, 50)
     pdf.set_font("Helvetica", "", 11)
     pdf.ln(4)
-    pdf.cell(0, 8, f"Location: {location}", ln=True)
-    pdf.cell(0, 8, f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M')}", ln=True)
-    pdf.cell(0, 8, f"Safety Compliance Score: {score}%", ln=True)
+    pdf.cell(0, 8, sanitize_pdf_text(f"Location: {location}"), ln=True)
+    pdf.cell(0, 8, sanitize_pdf_text(f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M')}"), ln=True)
+    pdf.cell(0, 8, sanitize_pdf_text(f"Safety Compliance Score: {score}%"), ln=True)
     pdf.ln(4)
 
     # Building summary
@@ -269,7 +325,7 @@ def generate_pdf(location, is_approved, score, reasons, retrofits, building_summ
     pdf.cell(0, 8, "Building Summary:", ln=True)
     pdf.set_font("Helvetica", "", 10)
     for line in building_summary.strip().split("\n"):
-        clean = line.strip().strip("-").strip()
+        clean = sanitize_pdf_text(line.strip().strip("-").strip())
         if clean:
             try:
                 pdf.multi_cell(0, 6, clean)
@@ -282,7 +338,7 @@ def generate_pdf(location, is_approved, score, reasons, retrofits, building_summ
     pdf.cell(0, 8, "Findings:", ln=True)
     pdf.set_font("Helvetica", "", 10)
     for r in reasons:
-        clean = r.replace("**", "").replace("*", "").strip()
+        clean = sanitize_pdf_text(r.replace("**", "").replace("*", "").strip())
         if clean:
             try:
                 pdf.multi_cell(0, 6, f"* {clean}")
@@ -297,7 +353,7 @@ def generate_pdf(location, is_approved, score, reasons, retrofits, building_summ
         pdf.cell(0, 8, "Required Retrofits:", ln=True)
         pdf.set_font("Helvetica", "", 10)
         for r in retrofits:
-            clean = r.replace("**", "").replace("*", "").strip()
+            clean = sanitize_pdf_text(r.replace("**", "").replace("*", "").strip())
             if clean:
                 try:
                     pdf.multi_cell(0, 6, f"* {clean}")
@@ -360,7 +416,7 @@ st.markdown("""
 # 7. MULTI-STEP WIZARD FORM
 # ==========================================
 step = st.session_state.wizard_step
-progress_val = (step - 1) / 3
+progress_val = step / 3
 st.progress(progress_val, text=f"Step {step} of 3")
 
 # ----------- STEP 1: LOCATION & MATERIAL -----------
@@ -503,14 +559,24 @@ SAFETY COMPLIANCE SCORE: {score}%
                     credentials=credentials,
                     project_id=PROJECT_ID
                 )
+                # Deterministic safety decision — stays authoritative & auditable
+                is_approved, score, reasons, retrofits = run_compliance_check(
+                    material, stories, foundation, bracing, dampers
+                )
+
+                # RAG step: retrieve relevant seismic engineering knowledge
+                retrieved_knowledge = retrieve_relevant_knowledge(building_summary, material, location)
+
                 with st.spinner("Querying IBM Granite AI model..."):
                     filled_prompt = STRICT_APPROVER_PROMPT.format(
                         building_details=building_summary,
+                        retrieved_knowledge=retrieved_knowledge,
                         language_instruction=LANGUAGE_MAP[output_lang]
                     )
+                    # Granite generates the grounded, human-readable explanation.
+                    # The approve/reject decision itself comes from the rule engine
+                    # above, so the safety outcome stays consistent and auditable.
                     full_response = model.generate_text(prompt=filled_prompt)
-                    is_approved = "APPROVED" in full_response.upper() and "REJECTED" not in full_response.upper()
-                    is_approved, score, reasons, retrofits = run_compliance_check(material, stories, foundation, bracing, dampers)
 
             except Exception as e:
                 st.error(f"IBM API Error: {e}")
